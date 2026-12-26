@@ -2,4 +2,14 @@
     <string name="app_name">MemeShare</string>
     <string name="btnShare">Share</string>
     <string name="btnNext">Next</string>
+    <string name="back">Previous meme</string>
+    <string name="programming">Programming</string>
+    <string name="developers">Developers</string>
+    <string name="wholesome">Wholesome</string>
+    <string name="picture">Meme</string>
+    <string name="failed">Couldn\'t load a meme</string>
+    <string name="retry">Try again</string>
+    <string name="details">r/%1$s · %2$,d upvotes</string>
+    <string name="share_title">Share this meme</string>
+    <string name="share_text">%1$s\n%2$s</string>
 </resources>

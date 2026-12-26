@@ -1,84 +1,175 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:orientation="vertical"
+    android:padding="20dp"
     tools:context=".MainActivity">
 
-    <ImageView
-        android:id="@+id/ivMemeImage"
+    <TextView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginLeft="20dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginRight="20dp"
-        android:layout_marginBottom="80dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.549"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.43"
-        tools:srcCompat="@tools:sample/backgrounds/scenic" />
-
-    <ProgressBar
-        android:id="@+id/progressbar"
-        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:progressTint="#4CAF50"
-        app:layout_constraintBottom_toBottomOf="@+id/ivMemeImage"
-        app:layout_constraintEnd_toEndOf="@+id/ivMemeImage"
-        app:layout_constraintHorizontal_bias="0.498"
-        app:layout_constraintStart_toStartOf="@+id/ivMemeImage"
-        app:layout_constraintTop_toTopOf="@+id/ivMemeImage" />
+        android:accessibilityHeading="true"
+        android:text="@string/app_name"
+        android:textAppearance="?attr/textAppearanceHeadline5"
+        android:textStyle="bold" />
 
-    <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline2"
-        android:layout_width="wrap_content"
+    <HorizontalScrollView
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.5" />
+        android:layout_marginTop="8dp"
+        android:scrollbars="none">
 
-    <soup.neumorphism.NeumorphButton
-        android:id="@+id/btnShare"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        android:layout_marginBottom="16dp"
-        android:fontFamily="sans-serif-black"
-        android:onClick="shareMeme"
-        android:padding="10dp"
-        android:text="@string/btnShare"
-        android:textAlignment="center"
-        android:textColor="#FFFFFF"
-        android:textSize="34sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/guideline2"
-        app:layout_constraintHorizontal_bias="0.8"
-        app:layout_constraintStart_toStartOf="parent"
-        app:neumorph_backgroundColor="#B3009688"
-        app:neumorph_shadowColorDark="#80009688"
-        app:neumorph_shadowColorLight="#33009688" />
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/subreddits"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:checkedChip="@+id/programming"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
 
-    <soup.neumorphism.NeumorphButton
-        android:id="@+id/btnNext"
-        android:layout_width="0dp"
+            <com.google.android.material.chip.Chip
+                android:id="@id/programming"
+                style="@style/Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:tag="programmingmemes"
+                android:text="@string/programming" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/developers"
+                style="@style/Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:tag="ProgrammerHumor"
+                android:text="@string/developers" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/wholesome"
+                style="@style/Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:tag="wholesomememes"
+                android:text="@string/wholesome" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginVertical="16dp"
+        android:layout_weight="1"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <ImageView
+                    android:id="@+id/image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/picture" />
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/progress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:indeterminate="true" />
+
+                <LinearLayout
+                    android:id="@+id/failed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/failed"
+                        android:textAppearance="?attr/textAppearanceBody1" />
+
+                    <Button
+                        android:id="@+id/retry"
+                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/retry" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="16dp"
+                android:textAppearance="?attr/textAppearanceSubtitle1"
+                android:textStyle="bold"
+                tools:text="It works on my machine" />
+
+            <TextView
+                android:id="@+id/details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="18dp"
+                android:textAppearance="?attr/textAppearanceBody2"
+                android:textColor="?android:attr/textColorSecondary"
+                tools:text="r/programmingmemes · 182 upvotes" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="10dp"
-        android:onClick="nextMeme"
-        android:padding="10dp"
-        android:text="@string/btnNext"
-        android:textAlignment="center"
-        android:textColor="#FBFBFB"
-        android:textSize="34sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/btnShare"
-        app:neumorph_backgroundColor="#B33700B3"
-        app:neumorph_shadowColorDark="#80673AB7"
-        app:neumorph_shadowColorLight="#33673AB7" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/back"
+            style="@style/Button.Soft"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="@string/back"
+            android:paddingHorizontal="0dp"
+            app:icon="@drawable/ic_back"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp" />
+
+        <Button
+            android:id="@+id/share"
+            style="@style/Button.Soft"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="10dp"
+            android:layout_weight="1"
+            android:text="@string/btnShare"
+            app:icon="@drawable/ic_share"
+            app:iconGravity="textStart" />
+
+        <Button
+            android:id="@+id/next"
+            style="@style/Button"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="@string/btnNext" />
+    </LinearLayout>
+</LinearLayout>

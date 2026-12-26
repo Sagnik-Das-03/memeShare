@@ -1,29 +1,37 @@
-# MemeShare (Random Meme Generator)
+<img src="screenshots/icon.webp" width="96" alt="App icon" />
 
-## *Sagnik Das*
+# MemeShare
 
-**MemeShare** is a toy project for api calling , it fetches a random programming meme from a subreddit.
+An Android app for browsing memes from Reddit and sharing the good ones, written in Kotlin.
 
-Time spent: **18** hours spent in total
+## Demo
 
-## Functionality
+<p>
+  <img src="screenshots/demo.webp" width="200" alt="Demo of the app" />
+  <img src="screenshots/1.webp" width="200" alt="A programming meme" />
+  <img src="screenshots/2.webp" width="200" alt="Light mode" />
+</p>
 
-The following **required** functionality is completed:
+## Features
 
-* [x] On clicking next button it fetches another random meme.
-* [x] On clicking share button it allows to share the meme on supported apps.
-## Video Walkthrough
+- Programming, developer and wholesome memes
+- Go to the next meme, or back to one you skipped
+- Share a meme's link with any app
+- Shows each meme's title, subreddit and upvotes
+- Leaves out posts marked as adult or as spoilers
+- Light and dark mode
 
-Here's a walkthrough of implemented user stories:
+## Built with
 
-<p float="middle">
-<img src='https://github.com/Sagnik-Das-03/memeShare/blob/master/memeWT.gif' title='Walkthrough' width='240' alt='Video Walkthrough' />
-    <img src='https://github.com/Sagnik-Das-03/memeShare/blob/master/memeTest%20(1).jpg' title='mainscreen' width='240' alt='home screen' />
-    <img src='https://github.com/Sagnik-Das-03/memeShare/blob/master/memeTest%20(2).jpg' title='mainscreen' width='240' alt='home screen' />
-    <img src='https://github.com/Sagnik-Das-03/memeShare/blob/master/memeTest%20(3).jpg' title='mainscreen' width='240' alt='home screen' />
- </p>
+- Kotlin and Material Components
+- Volley to load the memes, and Glide for the pictures
 
-GIF created with [LiceCap](http://www.cockos.com/licecap/).
+Memes come from [Meme API](https://github.com/D3vd/Meme_Api).
+
+## Run it
+
+1. Clone the repo and open it in Android Studio.
+2. Run it on a phone or emulator with Android 6.0 or newer.
 
 ### Method 1:
 * [x] Download Android Studio 
